@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>兩小兒辯日思辨小學堂 - 移動端 UI</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FAF8F2',
+                            100: '#F4ECD8',
+                            200: '#E7D5AA',
+                            300: '#D5BD8D',
+                        },
+                        mint: {
+                            100: '#EBF6F2',
+                            200: '#CCEBE0',
+                            500: '#52B292',
+                            600: '#3D997C',
+                            700: '#2A7D63',
+                        },
+                        sunOrange: {
+                            50: '#FFF8F2',
+                            100: '#FFF0E1',
+                            200: '#FFD9B3',
+                            500: '#E07A5F',
+                            600: '#C35B43',
+                            700: '#A13E2B',
+                        },
+                        skyBlue: {
+                            50: '#F4F8FA',
+                            100: '#E6F0F5',
+                            200: '#C7DFED',
+                            500: '#3D5A80',
+                            600: '#2F4866',
+                        }
+                    },
+                    borderRadius: {
+                        'xl-cute': '1.25rem',
+                        '2xl-cute': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Noto+Sans+TC:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', 'Kosugi Maru', sans-serif;
+            background-color: #EBDCB9;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 滾動條美化 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFD9B3;
+            border-radius: 10px;
+        }
+
+        /* 可愛澎澎陰影效果 */
+        .bubble-shadow {
+            box-shadow: 0 8px 0px 0px #C5B592;
+        }
+        .btn-bubble {
+            box-shadow: 0 4px 0px 0px rgba(195, 91, 67, 0.2);
+            transition: all 0.1s ease;
+        }
+        .btn-bubble:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0px 0px rgba(195, 91, 67, 0.2);
+        }
+        
+        /* 浮動雲朵與熱氣動畫 */
+        @keyframes float {
+            0% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-5px) translateX(3px); }
+            100% { transform: translateY(0px) translateX(0px); }
+        }
+        .floating-cloud {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes pulse-sun {
+            0% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(224,122,95,0.4)); }
+            50% { transform: scale(1.08); filter: drop-shadow(0 0 12px rgba(224,122,95,0.7)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(224,122,95,0.4)); }
+        }
+        .glowing-sun {
+            animation: pulse-sun 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen p-0 sm:p-4">
+
+    <!-- 手機模擬容器 -->
+    <div class="relative w-full max-w-md h-[844px] sm:h-[812px] bg-cream-50 sm:rounded-[40px] shadow-2xl overflow-hidden border-8 border-sunOrange-700/20 flex flex-col">
+        
+        <!-- 模擬頂部狀態列 -->
+        <div class="px-6 pt-3 pb-2 flex justify-between items-center text-xs text-sunOrange-700/40 select-none">
+            <span class="font-bold">12:00 🌅 👦 辯日 👧 ☀️</span>
+            <div class="flex items-center space-x-1.5">
+                <span>經驗認識論 5G</span>
+                <span>100% 🔋</span>
+            </div>
+        </div>
+
+        <!-- 頂部導航標題 -->
+        <header class="px-5 py-3 bg-cream-100 border-b-2 border-cream-200 flex items-center justify-between relative">
+            <div class="flex items-center space-x-2">
+                <!-- 太陽標誌 Logo -->
+                <div class="w-10 h-10 bg-sunOrange-500 rounded-full flex items-center justify-center text-white text-xl shadow-inner font-black glowing-sun">
+                    ☀️
+                </div>
+                <div>
+                    <h1 class="text-base font-black text-sunOrange-700 tracking-wide">兩小兒辯日思辨課</h1>
+                    <p class="text-[10px] text-skyBlue-600 font-bold flex items-center">
+                        <span class="inline-block w-2 h-2 rounded-full bg-sunOrange-500 mr-1 animate-pulse"></span>
+                        當前單元：列子·湯問
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 可愛幫助按鈕 -->
+            <button onclick="toggleHelpModal(true)" class="w-9 h-9 bg-sunOrange-100 hover:bg-sunOrange-200 border-2 border-sunOrange-500/20 text-sunOrange-600 rounded-full flex items-center justify-center font-bold text-lg btn-bubble">
+                ？
+            </button>
+            
+            <!-- 漂浮背景小雲朵 -->
+            <div class="absolute right-16 top-1 floating-cloud opacity-25 pointer-events-none">
+                <svg class="w-8 h-5 text-sunOrange-500 fill-current" viewBox="0 0 24 16"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+            </div>
+        </header>
+
+        <!-- 主要內容滾動區 -->
+        <main class="flex-1 overflow-y-auto px-4 py-4 space-y-4 pb-20 relative">
+            
+            <!-- ================= TAB 1: 時空結構 ================= -->
+            <div id="page-structure" class="space-y-4 page-content">
+                <div class="bg-sunOrange-50 rounded-2xl-cute p-4 border-2 border-sunOrange-100 relative overflow-hidden">
+                    <span class="text-[10px] bg-sunOrange-500 text-white font-bold px-2 py-0.5 rounded-full">認識論的起點</span>
+                    <h2 class="text-base font-black text-sunOrange-700 mt-2">當感官經驗彼此打架 💥</h2>
+                    <p class="text-xs text-sunOrange-600 leading-relaxed">小兒甲憑藉「眼睛（大與小）」斷定朝陽近；小兒乙憑藉「皮膚（熱與涼）」斷定中午近。這不僅僅是一場童稚的爭論，更是哲學上探討人類「生理感官侷限性」與「實證盲區」的經典思想實驗。點擊展開看此辯論的結構解構：</p>
+                </div>
+
+                <!-- 邏輯結構樹 -->
+                <div class="space-y-3 relative pl-3 border-l-2 border-dashed border-sunOrange-500/30">
+                    
+                    <!-- 核心命題 -->
+                    <div class="relative">
+                        <div class="absolute -left-[19px] top-5 w-2.5 h-2.5 rounded-full bg-sunOrange-500 border-2 border-cream-50"></div>
+                        <div onclick="toggleCard('card-topic')" class="bg-white hover:bg-cream-100/50 p-3.5 rounded-xl-cute border-2 border-sunOrange-700/10 cursor-pointer shadow-sm transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-sunOrange-600 bg-sunOrange-50 px-2 py-0.5 rounded">🎯 核心命題</span>
+                                <span id="card-topic-icon" class="text-xs text-sunOrange-700/60">展開 ▾</span>
+                            </div>
+                            <p class="text-sm font-black text-sunOrange-700 mt-1.5">太陽何時離人最近？（朝 🌅 vs 午 ☀️）</p>
+                            <div id="card-topic-detail" class="hidden mt-3 pt-2.5 border-t border-dashed border-sunOrange-700/10 text-xs text-sunOrange-600 leading-relaxed">
+                                <strong>探索起因：</strong><br>
+                                兩小兒在路邊為太陽在早晨與中午的遠近問題爭執不下。本質上，他們是在探討「同一個客觀實體」在不同的「主觀觀測判準」下，為何會得出截然相反的結論。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 前提一：視覺派 -->
+                    <div class="relative">
+                        <div class="absolute -left-[19px] top-5 w-2.5 h-2.5 rounded-full bg-skyBlue-500 border-2 border-cream-50"></div>
+                        <div onclick="toggleCard('card-premise1')" class="bg-white hover:bg-cream-100/50 p-3.5 rounded-xl-cute border-2 border-sunOrange-700/10 cursor-pointer shadow-sm transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-skyBlue-600 bg-skyBlue-50 px-2 py-0.5 rounded">💡 前提一：視覺派判準（小兒甲）</span>
+                                <span id="card-premise1-icon" class="text-xs text-sunOrange-700/60">展開 ▾</span>
+                            </div>
+                            <p class="text-sm font-black text-sunOrange-700 mt-1.5">「近者大而遠者小」➔ 早上近，中午遠</p>
+                            <div id="card-premise1-detail" class="hidden mt-3 pt-2.5 border-t border-dashed border-sunOrange-700/10 text-xs text-sunOrange-600 leading-relaxed">
+                                <strong>視覺實證：</strong><br>
+                                早上太陽剛出來時大得像車蓋（車蓋），而中午卻小得像盤子（盤盂）。根據透視幾何規律「近大遠小」，小兒甲推論早上距離近。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 前提二：觸覺派 -->
+                    <div class="relative">
+                        <div class="absolute -left-[19px] top-5 w-2.5 h-2.5 rounded-full bg-sunOrange-500 border-2 border-cream-50"></div>
+                        <div onclick="toggleCard('card-premise2')" class="bg-white hover:bg-cream-100/50 p-3.5 rounded-xl-cute border-2 border-sunOrange-700/10 cursor-pointer shadow-sm transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-red-650 bg-red-50 px-2 py-0.5 rounded">💡 前提二：觸覺派判準（小兒乙）</span>
+                                <span id="card-premise2-icon" class="text-xs text-sunOrange-700/60">展開 ▾</span>
+                            </div>
+                            <p class="text-sm font-black text-sunOrange-700 mt-1.5">「近者熱而遠者涼」➔ 早上遠，中午近</p>
+                            <div id="card-premise2-detail" class="hidden mt-3 pt-2.5 border-t border-dashed border-sunOrange-700/10 text-xs text-sunOrange-600 leading-relaxed">
+                                <strong>觸覺實證：</strong><br>
+                                早上寒冷冰涼（滄滄涼涼），而中午熱得像把手伸進熱水裡（探湯）。根據熱能傳遞規律「近熱遠冷」，小兒乙推論中午距離近。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 聖人不能決 -->
+                    <div class="relative">
+                        <div class="absolute -left-[19px] top-5 w-2.5 h-2.5 rounded-full bg-purple-500 border-2 border-cream-50"></div>
+                        <div onclick="toggleCard('card-evidence')" class="bg-white hover:bg-cream-100/50 p-3.5 rounded-xl-cute border-2 border-sunOrange-700/10 cursor-pointer shadow-sm transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded">⚔️ 認知交鋒：聖人困境</span>
+                                <span id="card-evidence-icon" class="text-xs text-sunOrange-700/60">展開 ▾</span>
+                            </div>
+                            <p class="text-sm font-black text-sunOrange-700 mt-1.5">「孔子不能決也」</p>
+                            <div id="card-evidence-detail" class="hidden mt-3 pt-2.5 border-t border-dashed border-sunOrange-700/10 text-xs text-sunOrange-600 leading-relaxed">
+                                <strong>認識論死鎖：</strong><br>
+                                兩方的「眼睛」與「皮膚」都提供了完全真實、不容否認的客觀感官數據，也都符合各自的常規推導邏輯。在沒有超越感官的科學觀測手段前，任何武斷的裁決都只會陷入偏見。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 終極科學解答 -->
+                    <div class="relative">
+                        <div class="absolute -left-[19px] top-5 w-2.5 h-2.5 rounded-full bg-mint-600 border-2 border-cream-50"></div>
+                        <div onclick="toggleCard('card-conclusion')" class="bg-white hover:bg-cream-100/50 p-3.5 rounded-xl-cute border-2 border-sunOrange-700/10 cursor-pointer shadow-sm transition-all">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-mint-700 bg-mint-50 px-2 py-0.5 rounded">🏁 現代天文光學解密</span>
+                                <span id="card-conclusion-icon" class="text-xs text-sunOrange-700/60">展開 ▾</span>
+                            </div>
+                            <p class="text-sm font-black text-sunOrange-700 mt-1.5">兩小兒都錯了！真相是：距離幾乎相同</p>
+                            <div id="card-conclusion-detail" class="hidden mt-3 pt-2.5 border-t border-dashed border-sunOrange-700/10 text-xs text-sunOrange-600 leading-relaxed">
+                                <strong>科學解釋：</strong><br>
+                                1. <strong>早上大（視覺派偏差）：</strong> 此乃「龐佐錯覺」與折射。早上有地平線和房屋作為參照物，中午太陽在空曠的天空，顯得小；此外清晨大氣層折射也有輕微放大效應。<br>
+                                2. <strong>中午熱（觸覺派偏差）：</strong> 直射與斜射。中午太陽直射，光線穿透大氣層短、散失少、受熱面積大；而早上斜射則相反。實際距離根本沒什麼變化！
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ================= TAB 2: 辯日原文 ================= -->
+            <div id="page-core" class="hidden space-y-4 page-content">
+                
+                <!-- 辯日感官衝突流程圖 -->
+                <div class="bg-sunOrange-50 p-4 rounded-2xl-cute border-2 border-sunOrange-100">
+                    <h3 class="text-xs font-bold text-sunOrange-800 tracking-wider text-center uppercase mb-3.5">👦👧 兩小兒感官數據矛盾模型</h3>
+                    
+                    <div class="flex flex-col items-center space-y-2">
+                        <!-- 第一階段 -->
+                        <div class="bg-white border-2 border-sunOrange-700/10 p-3 rounded-xl-cute text-center max-w-[280px] w-full">
+                            <div class="text-[9px] text-skyBlue-500 font-bold block">1. 觀測對象：同一個太陽 ☀️</div>
+                            <span class="text-xs font-black text-sunOrange-700">在一天中的兩個不同時段</span>
+                        </div>
+                        
+                        <!-- 對立箭頭 -->
+                        <svg class="w-6 h-6 text-sunOrange-500 fill-current animate-bounce" viewBox="0 0 24 24"><path d="M19 10.5V13h-4.18l2.59 2.59L15.65 17 12 13.35 8.35 17l-1.76-1.76L9.18 13H5v-2.5h4.18L6.59 7.91l1.76-1.76L12 9.79l3.65-3.64 1.76 1.76L14.82 10.5H19z"/></svg>
+
+                        <!-- 判準分裂 -->
+                        <div class="bg-white border-2 border-sunOrange-700/10 p-3 rounded-xl-cute text-center max-w-[280px] w-full font-bold">
+                            <span class="text-[9px] text-purple-600 block">2. 感官數據與經驗對立 🥊</span>
+                            <div class="flex justify-around text-[10px] mt-1">
+                                <span class="bg-skyBlue-100 px-1.5 py-0.5 rounded text-skyBlue-700">視覺派：大 ➔ 近 🌅</span>
+                                <span class="bg-red-100 px-1.5 py-0.5 rounded text-red-700">觸覺派：熱 ➔ 近 ☀️</span>
+                            </div>
+                        </div>
+
+                        <!-- 下降箭頭 -->
+                        <svg class="w-6 h-6 text-sunOrange-500 fill-current" viewBox="0 0 24 24"><path d="M19 10.5V13h-4.18l2.59 2.59L15.65 17 12 13.35 8.35 17l-1.76-1.76L9.18 13H5v-2.5h4.18L6.59 7.91l1.76-1.76L12 9.79l3.65-3.64 1.76 1.76L14.82 10.5H19z"/></svg>
+
+                        <!-- 錯誤歸因 -->
+                        <div class="bg-white border-2 border-sunOrange-700/10 p-2.5 rounded-xl-cute max-w-[280px] w-full text-center space-y-1.5 font-bold">
+                            <span class="text-[9px] text-sunOrange-600 block">3. 聖人不能決其是非</span>
+                            <div class="text-[10px] text-left space-y-1 px-1">
+                                <div class="flex justify-between"><span class="text-skyBlue-600">早上大 vs 中午小</span> <span class="text-gray-400">➔ 視錯覺</span></div>
+                                <div class="flex justify-between"><span class="text-red-500">中午熱 vs 早上涼</span> <span class="text-red-400">➔ 大氣入射角</span></div>
+                            </div>
+                        </div>
+
+                        <!-- 核心哲理 -->
+                        <div class="bg-sunOrange-600 text-white px-4 py-2 rounded-xl-cute text-center max-w-[280px] w-full shadow-sm mt-1 font-bold">
+                            <span class="text-[9px] text-cream-200 block">🔒 列子·湯問之思辨啟示</span>
+                            <span class="text-xs">知之為知之 ➔ 實事求是、承認極限！</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 經典古文閱讀 -->
+                <div class="bg-white rounded-2xl-cute border-2 border-sunOrange-700/10 p-4 shadow-sm">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-[10px] bg-sunOrange-100 text-sunOrange-700 font-bold px-2 py-0.5 rounded">📜 《列子·湯問》選段</span>
+                        <span class="text-[10px] text-sunOrange-700/50 font-bold">💡 點擊虛線字看白話與剖析</span>
+                    </div>
+
+                    <!-- 古文原文 -->
+                    <div class="text-sunOrange-700 text-sm leading-8 font-serif tracking-wide text-justify">
+                        孔子東遊，見兩小兒辯鬥，問其故。<br>
+                        一小兒曰：「我以日始出時去人近，而日中時遠也。」一小兒以日初出遠，而日中時近也。<br>
+                        一小兒曰：「日初出大如
+                        <span onclick="showTranslation('車蓋', '古代車上的蓬蓋。早上的太陽剛升起時，因為背景地平線、建築物的比襯作用，在人類視網膜中產生的比例視覺遠遠大於中午（龐佐錯覺），視覺誤導了判斷。')" class="underline decoration-wavy decoration-skyBlue-500 font-black cursor-pointer text-skyBlue-600 bg-skyBlue-50 px-1 rounded hover:bg-skyBlue-100">車蓋</span>
+                        ，及日中則如盤盂，此不為遠者小而近者大乎？」<br>
+                        一小兒曰：「日初出
+                        <span onclick="showTranslation('滄滄涼涼', '寒冷、清涼的感覺。早晨溫度低，並不是因為距離太陽遠，而是因為前半夜地球熱能持續釋放消散，且太陽入射角度傾斜，能量分散。')" class="underline decoration-wavy decoration-mint-500 font-black cursor-pointer text-mint-700 bg-mint-50 px-1 rounded hover:bg-mint-100">滄滄涼涼</span>
+                        ，及其日中如
+                        <span onclick="showTranslation('探湯', '把手伸進沸水。形容溫度極度灼熱。中午雖然熱得像靠近熱源，但真相在於「陽光直射大氣層」，散射損耗最少、能量密度最高，而非太陽真的走近了。')" class="underline decoration-wavy decoration-red-500 font-black cursor-pointer text-red-600 bg-red-50 px-1 rounded hover:bg-red-100">探湯</span>
+                        ，此不為近者熱而遠者涼乎？」<br>
+                        孔子不能決也。兩小兒笑曰：「
+                        <span onclick="showTranslation('孰為汝多知乎', '誰說你博學多聞、無所不知呢？這並非惡意侮辱，而是展現出在客觀天文自然科學面前，再偉大的先賢聖人也有局限性，同時也展現了孔子大方認錯不編造謊言的求實態度。')" class="underline decoration-wavy decoration-gray-500 font-black cursor-pointer text-gray-700 bg-gray-50 px-1 rounded hover:bg-gray-100">孰為汝多知乎</span>
+                        ！」
+                    </div>
+
+                    <!-- 互動翻譯解說面板 -->
+                    <div id="translation-card" class="hidden mt-4 p-3 bg-cream-100 border-2 border-dashed border-sunOrange-500/30 rounded-xl-cute transition-all">
+                        <div class="flex justify-between items-center mb-1">
+                            <span id="trans-word" class="text-xs font-black text-sunOrange-700">字詞：</span>
+                            <button onclick="closeTranslation()" class="text-xs text-sunOrange-700/50 hover:text-sunOrange-900">關閉 ✕</button>
+                        </div>
+                        <p id="trans-text" class="text-xs text-sunOrange-600 leading-relaxed font-bold">載入中...</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= TAB 3: 邏輯謬誤 ================= -->
+            <div id="page-tools" class="hidden space-y-4 page-content">
+                
+                <!-- 邏輯謬誤檢測機 -->
+                <div class="bg-white rounded-2xl-cute border-2 border-sunOrange-700/10 p-4 shadow-sm">
+                    <div class="flex items-center space-x-2 mb-3">
+                        <span class="text-xl">🤖</span>
+                        <h3 class="text-sm font-black text-sunOrange-700">兩小兒辯日認知偏誤檢測機</h3>
+                    </div>
+                    <p class="text-xs text-sunOrange-600 mb-3">生活中，當我們過度迷信個人「眼見為實」或「身體感覺」，常會犯下哪些與兩小兒一模一樣的思維偏誤？點擊檢測診斷：</p>
+                    
+                    <!-- 謬誤選項 -->
+                    <div class="space-y-2">
+                        <button onclick="detectFallacy(1)" class="w-full text-left p-2.5 text-xs bg-cream-100 hover:bg-sunOrange-50 border border-sunOrange-700/10 rounded-lg font-bold text-sunOrange-700 flex justify-between items-center transition-all">
+                            <span>💬 「眼見為實！我親眼在電視上看到這座高樓比遠處的山還要高，這不就代表樓比山大嗎？」</span>
+                            <span class="text-sunOrange-600">分析 ➔</span>
+                        </button>
+                        <button onclick="detectFallacy(2)" class="w-full text-left p-2.5 text-xs bg-cream-100 hover:bg-sunOrange-50 border border-sunOrange-700/10 rounded-lg font-bold text-sunOrange-700 flex justify-between items-center transition-all">
+                            <span>💬 「每當我吹冷氣感冒，接著喝熱水就會好。因此，感冒的唯一病因是冷氣，唯一的藥物是熱水！」</span>
+                            <span class="text-sunOrange-600">分析 ➔</span>
+                        </button>
+                        <button onclick="detectFallacy(3)" class="w-full text-left p-2.5 text-xs bg-cream-100 hover:bg-sunOrange-50 border border-sunOrange-700/10 rounded-lg font-bold text-sunOrange-700 flex justify-between items-center transition-all">
+                            <span>💬 「既然兩千多年前的萬世先師孔子都解答不出來這道問題，那我們凡人也絕對不應該去探尋其物理答案！」</span>
+                            <span class="text-sunOrange-600">分析 ➔</span>
+                        </button>
+                    </div>
+
+                    <!-- 謬誤分析面板 -->
+                    <div id="fallacy-result" class="hidden mt-4 p-3.5 bg-sunOrange-50 rounded-xl-cute border-2 border-sunOrange-500/20">
+                        <h4 id="fallacy-title" class="text-xs font-black text-sunOrange-700">檢測結果：</h4>
+                        <p id="fallacy-desc" class="text-xs text-sunOrange-600 mt-1.5 leading-relaxed font-bold">說明...</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl-cute border-2 border-sunOrange-700/10 p-4 shadow-sm">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xl">🏆</span>
+                            <h3 class="text-sm font-black text-sunOrange-700">列子大哲學挑戰賽</h3>
+                        </div>
+                        <span class="text-[10px] bg-sunOrange-500 text-white font-extrabold px-1.5 py-0.5 rounded-full">+15 積分</span>
+                    </div>
+                    
+                    <p class="text-xs font-bold text-sunOrange-700 mb-3">【思辨題】孔子東遊，在兩小兒言之有理、感官論據互不相讓的詰問下，坦然承認自己「不能決也」。這最核心展現了什麼？</p>
+                    
+                    <!-- 選項 -->
+                    <div class="space-y-2">
+                        <button onclick="answerQuiz(this, false)" class="quiz-option w-full text-left p-2.5 text-xs bg-cream-100 hover:bg-cream-200/50 border border-sunOrange-700/10 rounded-lg font-bold text-sunOrange-700 transition-all">
+                            A) 聖人權威的崩塌：證明儒家的經典學說在科學常識面前是不堪一擊、毫無價值的。
+                        </button>
+                        <button onclick="answerQuiz(this, true)" class="quiz-option w-full text-left p-2.5 text-xs bg-cream-100 hover:bg-cream-200/50 border border-sunOrange-700/10 rounded-lg font-bold text-sunOrange-700 transition-all">
+                            B) 理性的誠實與實事求是：在缺乏充足精確工具去判斷事物真偽前，拒絕憑藉「聖人權威」盲目做出武斷和不負責任的論斷，正所謂「不知為不知」。
+                        </button>
+                        <button onclick="answerQuiz(this, false)" class="quiz-option w-full text-left p-2.5 text-xs bg-cream-100 hover:bg-cream-200/50 border border-sunOrange-700/10 rounded-lg font-bold text-sunOrange-700 transition-all">
+                            C) 避重就輕的辯論技巧：孔子為了避免得罪任何一方小兒及其背後的家族利益，所採取的圓滑中庸政客手段。
+                        </button>
+                    </div>
+
+                    <div id="quiz-feedback" class="hidden mt-3 text-xs font-bold text-center"></div>
+                </div>
+
+            </div>
+
+            <!-- ================= TAB 4: 我的筆記 ================= -->
+            <div id="page-notes" class="hidden space-y-4 page-content">
+                
+                <!-- 筆記編輯器 -->
+                <div class="bg-white rounded-2xl-cute border-2 border-sunOrange-700/10 p-4 shadow-sm">
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xl">✍️</span>
+                            <h3 class="text-sm font-black text-sunOrange-700">經驗邊界與認知思辨筆記</h3>
+                        </div>
+                        <span class="text-[10px] text-sunOrange-700/40">自動存檔</span>
+                    </div>
+
+                    <!-- 筆記標籤按鈕 -->
+                    <div class="flex space-x-2 mb-3 overflow-x-auto py-1">
+                        <span class="text-xs text-sunOrange-700/60 self-center font-bold shrink-0">蓋上印章:</span>
+                        <button onclick="addStamp('🛡️ 經驗侷限')" class="bg-skyBlue-100 hover:bg-skyBlue-200 text-skyBlue-700 text-xs px-2.5 py-1 rounded-full font-bold btn-bubble shrink-0">🛡️ 經驗侷限</button>
+                        <button onclick="addStamp('🧠 理性誠實')" class="bg-sunOrange-100 hover:bg-sunOrange-200 text-sunOrange-600 text-xs px-2.5 py-1 rounded-full font-bold btn-bubble shrink-0">🧠 理性誠實</button>
+                    </div>
+
+                    <textarea id="note-input" rows="4" class="w-full p-3 bg-cream-100 border-2 border-dashed border-sunOrange-700/20 rounded-xl-cute text-xs text-sunOrange-700 focus:outline-none focus:border-sunOrange-500 font-bold" placeholder="在此記下您對「感官經驗、單一判準偏誤、聖人迷信、理性誠實」等當代社會與科學實證現象的哲學思考啟迪吧..."></textarea>
+                    
+                    <button onclick="saveNote()" class="mt-3 w-full py-2.5 bg-sunOrange-500 hover:bg-sunOrange-600 text-white font-black text-xs rounded-xl-cute btn-bubble">
+                        寫入思辨竹簡 💾
+                    </button>
+                </div>
+
+                <!-- 已存筆記列表 -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-black text-sunOrange-700 px-1">🗂 歷史竹簡歸檔</h3>
+                    <div id="notes-list" class="space-y-2">
+                        <!-- 系統預設經典筆記 -->
+                        <div class="bg-sunOrange-50 p-3.5 rounded-xl-cute border border-sunOrange-200 relative overflow-hidden">
+                            <div class="absolute right-2 top-2 text-[10px] bg-sunOrange-200 text-sunOrange-900 px-1.5 py-0.5 rounded-full font-black">🧠 理性誠實</div>
+                            <p class="text-xs text-sunOrange-700 font-bold leading-relaxed mt-2">
+                                兩小兒辯日是中國古代最精采的「認識論」寓言。小兒甲（視覺派）與小兒乙（觸覺派）在科學史上，代表了「極端而幼稚的實證主義者」：他們只相信自己身體能感應到的客觀數據，並把個別的感官常識上升為普遍的宇宙真理。然而，當感官數據彼此打架、自相矛盾時，我們才意識到生理結構的局限。在西方哲學史中，休謨等經驗主義者也指出，純粹的感官經驗無法拼湊出絕對客觀的必然律。孔子最偉大的地方不在於他解答了這道物理題，而是在於他有勇氣坦然說出「我不知道（不能決也）」。不為虛榮和統治光環而去強行編造結論，才是科學和理性的第一步！
+                            </p>
+                            <span class="block text-[10px] text-sunOrange-700/40 mt-2">導師推薦筆記庫</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- 幫助說明彈窗 -->
+        <div id="help-modal" class="hidden absolute inset-0 bg-sunOrange-700/50 backdrop-blur-sm z-30 flex justify-center items-center p-6">
+            <div class="bg-white w-full max-w-xs rounded-3xl-cute border-4 border-sunOrange-200 p-5 shadow-2xl relative">
+                <button onclick="toggleHelpModal(false)" class="absolute right-4 top-4 w-7 h-7 bg-cream-100 text-sunOrange-700 rounded-full font-bold text-xs flex items-center justify-center border hover:bg-cream-200">✕</button>
+                
+                <div class="text-center space-y-3 mt-2">
+                    <span class="text-4xl">🌅👦☀️👧</span>
+                    <h3 class="text-base font-black text-sunOrange-700">兩小兒辯日思辨指南</h3>
+                    <p class="text-xs text-sunOrange-600 leading-relaxed font-bold">
+                        歡迎來到與時俱進的古典思辨小課堂！我們將透過《列子·湯問》這篇極富張力的短篇論著，探究如何打破經驗主義與盲從權威的盲點：
+                    </p>
+                    <ul class="text-left text-xs text-sunOrange-600 space-y-1.5 list-disc list-inside bg-cream-100 p-3 rounded-xl-cute border border-cream-200 font-bold">
+                        <li>在「時空結構」中釐清「視覺大近」與「觸覺熱近」的內在對立與科學解密。</li>
+                        <li>點擊「辯日原文」欣賞列子精緻的寓言對話，點擊虛線字深入物理、心理與哲學剖析。</li>
+                        <li>用「認知偏誤」診斷當前社會、職場與決策中類似的「單一判準」陷阱。</li>
+                        <li>在挑戰賽中領悟聖人孔子「不知為不知」的理性實踐。</li>
+                    </ul>
+                    <button onclick="toggleHelpModal(false)" class="w-full py-2 bg-sunOrange-500 hover:bg-sunOrange-600 text-white font-black text-xs rounded-xl-cute btn-bubble">
+                        開啟智慧探索！
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 自訂 Toast 提示框 -->
+        <div id="custom-toast" class="hidden absolute top-16 left-1/2 transform -translate-x-1/2 bg-sunOrange-750 text-white px-4 py-2 rounded-full text-xs font-bold shadow-lg z-50 flex items-center space-x-1 transition-all duration-300">
+            <span id="toast-icon">✨</span>
+            <span id="toast-msg">已儲存！</span>
+        </div>
+
+        <!-- 手機版底部導航列 -->
+        <nav class="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t-2 border-cream-200 py-2.5 px-4 flex justify-around items-center z-20">
+            <!-- Tab 1: 結構 -->
+            <button onclick="switchTab('structure')" id="nav-structure" class="nav-btn flex flex-col items-center space-y-0.5 text-sunOrange-500 font-black">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.4z"/></svg>
+                <span class="text-[10px]">感官結構</span>
+            </button>
+
+            <!-- Tab 2: 核心 -->
+            <button onclick="switchTab('core')" id="nav-core" class="nav-btn flex flex-col items-center space-y-0.5 text-sunOrange-700/40 font-bold hover:text-sunOrange-500">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.1-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.35-.75-2-1zM3 18.5V7c1.1-.35 2.3-.5 3.5-.5 1.35 0 2.8.25 4 .75v11.5c-1.2-.5-2.65-.75-4-.75-1.2 0-2.4.15-3.5.5zm18 0c-1.1-.35-2.3-.5-3.5-.5-1.35 0-2.8.25-4 .75V7.25c1.2-.5 2.65-.75 4-.75 1.2 0 2.4.15 3.5.5v11.5z"/></svg>
+                <span class="text-[10px]">辯日原文</span>
+            </button>
+
+            <!-- Tab 3: 工具 -->
+            <button onclick="switchTab('tools')" id="nav-tools" class="nav-btn flex flex-col items-center space-y-0.5 text-sunOrange-700/40 font-bold hover:text-sunOrange-500">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                <span class="text-[10px]">認知偏誤</span>
+            </button>
+
+            <!-- Tab 4: 筆記 -->
+            <button onclick="switchTab('notes')" id="nav-notes" class="nav-btn flex flex-col items-center space-y-0.5 text-sunOrange-700/40 font-bold hover:text-sunOrange-500">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                <span class="text-[10px]">思辨筆記</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- 邏輯與互動腳本 -->
+    <script>
+        // 1. Tab 分頁切換功能
+        function switchTab(tabId) {
+            // 隱藏所有內容區
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.add('hidden');
+            });
+            // 顯示當前選中的內容區
+            document.getElementById(`page-${tabId}`).classList.remove('hidden');
+
+            // 重置所有導航按鈕樣式
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-sunOrange-500', 'font-black');
+                btn.classList.add('text-sunOrange-700/40', 'font-bold');
+            });
+            
+            // 激活選中按鈕
+            const activeNav = document.getElementById(`nav-${tabId}`);
+            activeNav.classList.remove('text-sunOrange-700/40', 'font-bold');
+            activeNav.classList.add('text-sunOrange-500', 'font-black');
+        }
+
+        // 2. 卡片摺疊展開
+        function toggleCard(cardId) {
+            const detail = document.getElementById(`${cardId}-detail`);
+            const icon = document.getElementById(`${cardId}-icon`);
+            if (detail.classList.contains('hidden')) {
+                detail.classList.remove('hidden');
+                icon.innerText = '收起 ▴';
+            } else {
+                detail.classList.add('hidden');
+                icon.innerText = '展開 ▾';
+            }
+        }
+
+        // 3. 古文解說面板顯示
+        function showTranslation(word, text) {
+            const card = document.getElementById('translation-card');
+            const transWord = document.getElementById('trans-word');
+            const transText = document.getElementById('trans-text');
+            
+            transWord.innerText = `💡 深度剖析：【${word}】`;
+            transText.innerText = text;
+            card.classList.remove('hidden');
+        }
+
+        // 關閉古文解說
+        function closeTranslation() {
+            document.getElementById('translation-card').classList.add('hidden');
+        }
+
+        // 4. 邏輯謬誤檢測機診斷
+        function detectFallacy(type) {
+            const resultBox = document.getElementById('fallacy-result');
+            const title = document.getElementById('fallacy-title');
+            const desc = document.getElementById('fallacy-desc');
+
+            resultBox.classList.remove('hidden');
+
+            if (type === 1) {
+                title.innerText = '🤖 診斷：主觀視錯覺偏誤 (Ponzo Optical Illusion)';
+                desc.innerText = '這犯了典型「忽略背景干擾變量」的視覺偏差。雖然眼睛接收到高樓在視野中的高度比遠山更高，但這是因為「近距離對比」造成的成像比例假象。如果忽略兩者相差數十公里的空間距離（忽略深度座標），單純以二維視覺成像大小來推導實際大小，就會落入小兒甲的「車蓋盤盂」誤區。';
+            } else if (type === 2) {
+                title.innerText = '🤖 診斷：無端聯結與因果倒置 (Post Hoc Fallacy)';
+                desc.innerText = '這犯了「後此謬誤與單一歸因」。身體受涼（吹冷氣）與感冒（病毒感染）是相關事件但不是直接必然的因果；喝溫水帶來的血液循環舒適度只是「緩解病理感官症狀」，而非針對病因的醫學性消滅。這如同小兒乙將中午因為直射造成的熱能累積（探湯），極度簡化為「太陽因為太靠近所以比較熱」的常識偏差。';
+            } else if (type === 3) {
+                title.innerText = '🤖 診斷：訴諸無知與神話權威 (Appeal to Ignorance / Authority)';
+                desc.innerText = '這犯了非理性思維的典型偏誤。歷史賢人（孔子）雖然偉大，但受限於兩千多年前的技術瓶頸，他無法知曉光學、大氣折射、天體運動的物理規律。承認「我不知道」恰恰是理性精神的基石；若因為聖人無法解答，就將其上升到「超自然」的不可知論，就等於自我閹割了尋找客觀真理的實證途徑。';
+            }
+        }
+
+        // 5. 互動小挑戰答題判定
+        let quizAnswered = false;
+        function answerQuiz(btn, isCorrect) {
+            if (quizAnswered) return;
+
+            const feedback = document.getElementById('quiz-feedback');
+            
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.add('opacity-50');
+            });
+            btn.classList.remove('opacity-50');
+
+            if (isCorrect) {
+                btn.classList.remove('bg-cream-100');
+                btn.classList.add('bg-mint-200', 'border-mint-500');
+                feedback.innerHTML = '🎉 完美解答！思想極具深度！<br><span class="text-[11px] font-normal text-sunOrange-700">「兩小兒辯日」在《列子》的歷史背景下，旨在戳破當時社會對先儒、聖賢「無所不知」的盲目崇拜神話。孔子在面臨感官客觀矛盾時，拒絕動用權威進行編造或和稀泥，大方承認「不知」，正是《論語》中「知之為知之，不知為不知，是知也」的求真哲理！這彰顯了科學探索與認識論的最崇高誠實。</span>';
+                feedback.className = 'mt-3 text-xs font-bold text-mint-700 block';
+                showToast('✨ 挑戰成功！獲得 15 積分！');
+            } else {
+                btn.classList.remove('bg-cream-100');
+                btn.classList.add('bg-red-100', 'border-red-400');
+                feedback.innerHTML = '❌ 哎呀，分析偏離了歷史與思想脈絡！<br><span class="text-[11px] font-normal text-sunOrange-700">提示：如果古代的哲學辯論只是在宣揚無知、嘲諷或者搞圓滑，它就不會成為探討大眾「經驗邊界與知性局限」的傳世經典思想名篇了。再想想真正的「求實誠實」。</span>';
+                feedback.className = 'mt-3 text-xs font-bold text-red-700 block';
+                showToast('😢 答錯了，請再想想！');
+            }
+            quizAnswered = true;
+        }
+
+        // 6. 蓋上筆記印章
+        function addStamp(stampText) {
+            const input = document.getElementById('note-input');
+            input.value = `[${stampText}] ` + input.value;
+            input.focus();
+            showToast(`已貼上「${stampText}」標籤！`);
+        }
+
+        // 7. 保存自訂筆記
+        function saveNote() {
+            const input = document.getElementById('note-input');
+            const text = input.value.trim();
+            if (!text) {
+                showToast('❌ 請寫一點內容再存檔喔！');
+                return;
+            }
+
+            const notesList = document.getElementById('notes-list');
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            const bgClasses = ['bg-mint-100/60', 'bg-skyBlue-100/60', 'bg-sunOrange-100/50'];
+            const randomBg = bgClasses[Math.floor(Math.random() * bgClasses.length)];
+
+            const noteNode = document.createElement('div');
+            noteNode.className = `${randomBg} p-3.5 rounded-xl-cute border border-sunOrange-750/10 relative overflow-hidden transition-all duration-300`;
+            noteNode.innerHTML = `
+                <p class="text-xs text-sunOrange-700 font-bold leading-relaxed">${text}</p>
+                <span class="block text-[10px] text-sunOrange-700/40 mt-2">創建於 ${timeStr}</span>
+            `;
+
+            notesList.insertBefore(noteNode, notesList.firstChild);
+            input.value = '';
+            showToast('💾 筆記已寫入竹簡！');
+        }
+
+        // 8. 幫助說明的模態框開關
+        function toggleHelpModal(show) {
+            const modal = document.getElementById('help-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // 9. 自訂彈窗 Toast 提示
+        function showToast(message) {
+            const toast = document.getElementById('custom-toast');
+            const msgSpan = document.getElementById('toast-msg');
+            msgSpan.innerText = message;
+            
+            toast.classList.remove('hidden');
+            toast.style.opacity = '1';
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
